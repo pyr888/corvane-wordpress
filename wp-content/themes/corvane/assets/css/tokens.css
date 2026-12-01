@@ -1,0 +1,48 @@
+/* Corvane Hotels — design tokens (from the Corvane design system, tokens.json v2). */
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../fonts/jost-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../fonts/jost-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+	--snow: #F7F4EF;
+	--surface-raised: #FFFFFF;
+	--glacier: #ECEFEC;
+	--line: #DDD6CB;
+	--ink: #1B2227;
+	--ink-muted: #5B6369;
+	--spruce: #1F3A33;
+	--on-spruce: #F7F4EF;
+	--lantern: #A8854A;
+	--on-lantern: #1B2227;
+	--night: #0D1215;
+	--on-night: #F7F4EF;
+	--focus: var(--ink);
+
+	--font-serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+	--font-sans: Jost, "Futura PT", "Century Gothic", system-ui, sans-serif;
+
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 64px;
+	--space-9: 112px;
+
+	--radius-0: 0px;
+	--radius-sm: 2px;
+
+	--shadow-bar: 0 18px 40px rgba(13, 18, 21, 0.18);
+	--shadow-card: 0 12px 32px rgba(13, 18, 21, 0.10);
+
+	--gutter: var(--space-7);
+	--column: 1200px;
+}
+
+@media (max-width: 760px) {
+	:root { --gutter: var(--space-5); }
+}

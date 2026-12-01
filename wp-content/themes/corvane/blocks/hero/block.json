@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "corvane/hero",
+  "title": "Hero",
+  "category": "corvane",
+  "icon": "cover-image",
+  "description": "Full-width photo with town, hotel name, one sentence and the booking bar.",
+  "textdomain": "corvane",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "lead": {
+      "type": "string",
+      "default": ""
+    },
+    "imageId": {
+      "type": "integer",
+      "default": 0
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "showBookingBar": {
+      "type": "boolean",
+      "default": true
+    },
+    "destination": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "corvane-blocks-editor",
+  "render": "file:./render.php"
+}

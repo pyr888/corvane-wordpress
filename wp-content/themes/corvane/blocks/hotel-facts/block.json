@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "corvane/hotel-facts",
+  "title": "Hotel facts",
+  "category": "corvane",
+  "icon": "editor-table",
+  "description": "Altitude, distance to the lift, rooms and season, between hairlines.",
+  "textdomain": "corvane",
+  "attributes": {
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "corvane-blocks-editor",
+  "render": "file:./render.php"
+}

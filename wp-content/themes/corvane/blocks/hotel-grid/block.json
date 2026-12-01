@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "corvane/hotel-grid",
+  "title": "Hotel grid",
+  "category": "corvane",
+  "icon": "grid-view",
+  "description": "All hotels in the current language, as cards. Pulls from the Hotels post type.",
+  "textdomain": "corvane",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "lead": {
+      "type": "string",
+      "default": ""
+    },
+    "columns": {
+      "type": "integer",
+      "default": 3
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "corvane-blocks-editor",
+  "render": "file:./render.php"
+}

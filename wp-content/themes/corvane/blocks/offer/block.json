@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "corvane/offer",
+  "title": "Offer",
+  "category": "corvane",
+  "icon": "tag",
+  "description": "A seasonal offer in a deep green panel with a brass frame.",
+  "textdomain": "corvane",
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "default": ""
+    },
+    "headline": {
+      "type": "string",
+      "default": ""
+    },
+    "terms": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "corvane-blocks-editor",
+  "render": "file:./render.php"
+}

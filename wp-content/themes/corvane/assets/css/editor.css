@@ -1,0 +1,7 @@
+/* Editor-only tweaks: keep section previews readable inside Gutenberg. */
+.editor-styles-wrapper { background: var(--snow); font-family: var(--font-sans); }
+.editor-styles-wrapper .wp-block[data-type^="corvane/"] { max-width: none; margin-top: 0; margin-bottom: 0; }
+.editor-styles-wrapper .cv-hero-wrap a, .editor-styles-wrapper .cv-bar button { pointer-events: none; }
+.corvane-placeholder { padding: 24px; border: 1px dashed #DDD6CB; background: #fff; font-family: Jost, sans-serif; }
+.corvane-placeholder strong { display: block; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 6px; }
+.corvane-facts-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 8px; }

@@ -1,0 +1,12 @@
+/*
+Theme Name: Corvane Hotels
+Theme URI: https://corvane-hotels.example
+Author: Corvane Digital
+Description: Custom theme for Corvane Hotels, a (fictional) group of 12 ski hotels across the Alps. Page sections are custom Gutenberg blocks (corvane/*). Multilingual with Polylang.
+Version: 2.4.1
+Requires at least: 6.4
+Requires PHP: 8.1
+Text Domain: corvane
+*/
+
+/* Styles live in assets/css/. */

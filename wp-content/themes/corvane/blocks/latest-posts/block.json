@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "corvane/latest-posts",
+  "title": "Latest from the journal",
+  "category": "corvane",
+  "icon": "welcome-write-blog",
+  "description": "The most recent journal stories in the current language.",
+  "textdomain": "corvane",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "count": {
+      "type": "integer",
+      "default": 3
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": false
+  },
+  "editorScript": "corvane-blocks-editor",
+  "render": "file:./render.php"
+}
