@@ -17,6 +17,7 @@ It is a realistic WordPress build, with the habits a real migration has to deal 
 | Navigation | One WordPress menu per language and location (main + footer) |
 | Images | Media library attachments referenced by ID (`imageId`) inside block attributes |
 | Links | Absolute URLs stored in block attributes (e.g. `http://localhost:8080/de/kontakt/`) |
+| REST API | Polylang (free) has no REST support: the theme adds `lang`, `translations` and `?lang=` (`inc/rest.php`) |
 | UI strings | Hard-coded dictionary in the theme (`inc/i18n.php`): booking bar labels, footer… |
 
 126 documents in total: 72 hotels, 30 pages, 24 journal posts.
@@ -39,7 +40,7 @@ Stop with `docker compose down` (add `-v` to delete the database).
 ## Where the content is
 
 ```bash
-# REST API (Polylang adds ?lang= and a `translations` map on each document)
+# REST API (the theme adds `lang`, a `translations` map and a ?lang= filter: see inc/rest.php)
 curl "http://localhost:8080/wp-json/wp/v2/hotel?lang=fr&context=edit" -u admin:<application-password>
 curl "http://localhost:8080/wp-json/wp/v2/pages?lang=de"
 
