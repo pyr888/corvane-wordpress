@@ -5,6 +5,11 @@
 # - installs and seeds the site in the background on first boot
 set -euo pipefail
 
+# --- Apache: exactly one MPM (prefork, for mod_php) ---
+# Some platforms end up with mpm_event enabled too: "AH00534: More than one MPM loaded".
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+[[ -e /etc/apache2/mods-enabled/mpm_prefork.load ]] || a2enmod -q mpm_prefork
+
 # --- Database: mysql://user:pass@host:port/db -------------------------------
 if [[ -n "${MYSQL_URL:-}" && -z "${WORDPRESS_DB_HOST:-}" ]]; then
   eval "$(php -r '
