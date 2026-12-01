@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p export
-docker compose run --rm -T cli export --dir=/tmp --filename_format=corvane.wxr --stdout > export/corvane.wxr
+docker compose run --rm -T cli export --stdout 2>/dev/null > export/corvane.wxr
 URL="${WP_URL:-http://localhost:${WP_PORT:-8080}}"
 for type in hotel pages posts; do
   for lang in en de fr it es nl; do
