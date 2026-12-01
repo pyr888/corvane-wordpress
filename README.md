@@ -37,6 +37,29 @@ Requires Docker Desktop.
 
 Stop with `docker compose down` (add `-v` to delete the database).
 
+## Deploy on Railway
+
+The `Dockerfile` builds a self-installing image: WordPress 6 + Polylang + the theme + the seed.
+On first boot it installs WordPress and loads all the content (about a minute). On later
+deploys it keeps the database, and if the public URL changed it rewrites the stored URLs.
+
+1. **New project** → *Deploy from GitHub repo* → `corvane-wordpress`. Railway picks up `railway.json` and the `Dockerfile`.
+2. In the project: **+ Create** → *Database* → **MySQL**.
+3. On the WordPress service → **Variables**, add:
+   | Variable | Value |
+   | --- | --- |
+   | `MYSQL_URL` | `${{MySQL.MYSQL_URL}}` (reference to the MySQL service) |
+   | `WP_ADMIN_PASSWORD` | a password of your choice (otherwise one is generated and printed in the logs) |
+4. On the WordPress service → **Settings → Networking** → *Generate Domain*. Keep the port Railway suggests: the image listens on whatever `$PORT` Railway sets.
+   The site URL comes from `RAILWAY_PUBLIC_DOMAIN` automatically. Set `WP_URL` to override it (custom domain).
+5. Right-click the WordPress service → **Attach volume**, mount path `/var/www/html/wp-content/uploads`.
+   Required: without it, the images in the media library disappear at every redeploy.
+6. Redeploy and follow the deploy logs: lines starting with `[corvane]` show the install and seeding.
+
+Admin: `https://<your-domain>.up.railway.app/wp-admin` with `admin` and your `WP_ADMIN_PASSWORD`.
+
+To start over: delete the MySQL service's data (or the service) and redeploy.
+
 ## Where the content is
 
 ```bash
@@ -78,7 +101,8 @@ A hotel's `post_content` looks like this:
 ## Repository
 
 ```
-docker-compose.yml          WordPress 6 (PHP 8.3) + MariaDB 11 + WP-CLI
+docker-compose.yml          local: WordPress 6 (PHP 8.3) + MariaDB 11 + WP-CLI
+Dockerfile, railway.json    hosted: self-installing image (deploy/corvane-entrypoint.sh)
 bin/setup.sh                install + seed
 bin/export.sh               WXR + REST export
 seed/content.json           all content, generated from seed/src/*.py

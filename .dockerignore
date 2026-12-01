@@ -1,0 +1,4 @@
+.git
+export
+*.md
+docker-compose.yml
