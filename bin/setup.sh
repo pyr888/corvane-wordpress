@@ -38,6 +38,8 @@ if [[ "${1:-}" == "--reset" ]]; then
 else
   wp eval-file /seed/seed.php --user=admin
 fi
+echo "→ Seeding the journal"
+wp eval-file /seed/seed-blog.php --user=admin
 wp rewrite flush --hard >/dev/null 2>&1 || wp rewrite flush
 
 cat <<MSG
