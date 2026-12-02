@@ -18,6 +18,7 @@ require CORVANE_DIR . '/inc/helpers.php';
 require CORVANE_DIR . '/inc/post-types.php';
 require CORVANE_DIR . '/inc/blocks.php';
 require CORVANE_DIR . '/inc/rest.php';
+require CORVANE_DIR . '/inc/booking.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
