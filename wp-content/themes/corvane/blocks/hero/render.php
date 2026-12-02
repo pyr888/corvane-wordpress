@@ -35,21 +35,7 @@ $a = $attributes;
 	</section>
 	<?php if ( ! empty( $a['showBookingBar'] ) ) : ?>
 		<div class="cv-hero-bar">
-			<form class="cv-bar" role="search" action="<?php echo esc_url( corvane_hotels_url() ); ?>" aria-label="<?php echo esc_attr( corvane_t( 'check_rates' ) ); ?>">
-				<div class="cv-bar-field">
-					<span class="cv-label"><?php corvane_e( 'destination' ); ?></span>
-					<span class="cv-bar-value"><?php echo esc_html( $a['destination'] ?: corvane_t( 'any_hotel' ) ); ?></span>
-				</div>
-				<div class="cv-bar-field">
-					<span class="cv-label"><?php corvane_e( 'dates' ); ?></span>
-					<span class="cv-bar-value"><?php corvane_e( 'dates_value' ); ?></span>
-				</div>
-				<div class="cv-bar-field">
-					<span class="cv-label"><?php corvane_e( 'guests' ); ?></span>
-					<span class="cv-bar-value"><?php corvane_e( 'guests_value' ); ?></span>
-				</div>
-				<button type="submit" class="cv-btn cv-btn-solid"><?php corvane_e( 'check_rates' ); ?></button>
-			</form>
+			<?php echo corvane_booking_form( (string) $a['destination'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</div>
 	<?php endif; ?>
 </div>
