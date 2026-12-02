@@ -5,11 +5,6 @@
 # - installs and seeds the site in the background on first boot
 set -euo pipefail
 
-# --- Apache: exactly one MPM (prefork, for mod_php) ---
-# Some platforms end up with mpm_event enabled too: "AH00534: More than one MPM loaded".
-rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
-[[ -e /etc/apache2/mods-enabled/mpm_prefork.load ]] || a2enmod -q mpm_prefork
-
 # --- Database: mysql://user:pass@host:port/db -------------------------------
 if [[ -n "${MYSQL_URL:-}" && -z "${WORDPRESS_DB_HOST:-}" ]]; then
   eval "$(php -r '
@@ -29,6 +24,11 @@ if [[ -z "${WP_URL:-}" && -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]]; then
   export WP_URL="https://${RAILWAY_PUBLIC_DOMAIN}"
 fi
 export WP_URL="${WP_URL:-http://localhost:${PORT:-80}}"
+
+# --- Apache: exactly one MPM (prefork, for mod_php) ------------------------------
+# Some platforms end up with mpm_event enabled too: "AH00534: More than one MPM loaded".
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+[[ -e /etc/apache2/mods-enabled/mpm_prefork.load ]] || a2enmod -q mpm_prefork
 
 # --- Port --------------------------------------------------------------------------
 if [[ -n "${PORT:-}" && "${PORT}" != "80" ]]; then
@@ -87,6 +87,9 @@ corvane_setup() {
     $wp theme activate corvane >/dev/null 2>&1 || true
     $wp rewrite flush >/dev/null 2>&1 || true
   fi
+
+  # Legacy journal (30 articles), added once.
+  $wp eval-file /usr/src/corvane-seed/seed-blog.php --user="${WP_ADMIN_USER:-admin}" || true
 }
 
 if [[ "${1:-}" == apache2* ]]; then
