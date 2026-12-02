@@ -75,6 +75,12 @@ function corvane_bt( string $key ): string {
 			'offer_hint'    => array( 'en' => 'Winter offer: book by 15 December, stay five nights or more between 5 January and 29 March, and one night in five is free.', 'de' => 'Winterangebot: Bis 15. Dezember buchen, zwischen 5. Januar und 29. März fünf Nächte oder länger bleiben – jede fünfte Nacht ist gratis.', 'fr' => 'Offre d\'hiver : réservez avant le 15 décembre, restez au moins cinq nuits entre le 5 janvier et le 29 mars, et une nuit sur cinq est offerte.', 'it' => 'Offerta invernale: prenota entro il 15 dicembre, soggiorna almeno cinque notti tra il 5 gennaio e il 29 marzo e una notte su cinque è gratis.', 'es' => 'Oferta de invierno: reserva antes del 15 de diciembre, quédate cinco noches o más entre el 5 de enero y el 29 de marzo, y una de cada cinco es gratis.', 'nl' => 'Winteraanbieding: boek vóór 15 december, verblijf vijf nachten of langer tussen 5 januari en 29 maart, en elke vijfde nacht is gratis.' ),
 			'demo_title'    => array( 'en' => 'This is where your booking would be confirmed', 'de' => 'Hier würde Ihre Buchung bestätigt', 'fr' => 'C\'est ici que votre réservation serait confirmée', 'it' => 'Qui la tua prenotazione verrebbe confermata', 'es' => 'Aquí se confirmaría tu reserva', 'nl' => 'Hier zou uw boeking worden bevestigd' ),
 			'demo_body'     => array( 'en' => 'Corvane Hotels is a demonstration website. No booking has been made and nothing has been charged.', 'de' => 'Corvane Hotels ist eine Demo-Website. Es wurde keine Buchung vorgenommen und nichts berechnet.', 'fr' => 'Corvane Hotels est un site de démonstration. Aucune réservation n\'a été effectuée et rien n\'a été débité.', 'it' => 'Corvane Hotels è un sito dimostrativo. Nessuna prenotazione è stata effettuata e non è stato addebitato nulla.', 'es' => 'Corvane Hotels es un sitio de demostración. No se ha hecho ninguna reserva ni se ha cobrado nada.', 'nl' => 'Corvane Hotels is een demowebsite. Er is niets geboekt en niets in rekening gebracht.' ),
+			'review_title'  => array( 'en' => 'Review your stay', 'de' => 'Ihr Aufenthalt im Überblick', 'fr' => 'Vérifiez votre séjour', 'it' => 'Controlla il tuo soggiorno', 'es' => 'Revisa tu estancia', 'nl' => 'Controleer uw verblijf' ),
+			'review_body'   => array( 'en' => 'Check the details, then confirm your booking.', 'de' => 'Prüfen Sie die Angaben und bestätigen Sie Ihre Buchung.', 'fr' => 'Vérifiez les détails, puis confirmez votre réservation.', 'it' => 'Controlla i dettagli, poi conferma la prenotazione.', 'es' => 'Revisa los detalles y confirma tu reserva.', 'nl' => 'Controleer de gegevens en bevestig daarna uw boeking.' ),
+			'thanks_title'  => array( 'en' => 'Thank you, see you on the first lift', 'de' => 'Vielen Dank, wir sehen uns am ersten Lift', 'fr' => 'Merci, rendez-vous sur la première remontée', 'it' => 'Grazie, ci vediamo sul primo impianto', 'es' => 'Gracias, nos vemos en el primer remonte', 'nl' => 'Dank u wel, tot bij de eerste lift' ),
+			'thanks_body'   => array( 'en' => 'Your booking request has been received. Corvane Hotels is a demonstration website, so nothing has been booked or charged.', 'de' => 'Ihre Buchungsanfrage ist eingegangen. Corvane Hotels ist eine Demo-Website: Es wurde nichts gebucht und nichts berechnet.', 'fr' => 'Votre demande de réservation a bien été reçue. Corvane Hotels est un site de démonstration : rien n\'a été réservé ni débité.', 'it' => 'La tua richiesta di prenotazione è stata ricevuta. Corvane Hotels è un sito dimostrativo: non è stato prenotato né addebitato nulla.', 'es' => 'Hemos recibido tu solicitud de reserva. Corvane Hotels es un sitio de demostración: no se ha reservado ni cobrado nada.', 'nl' => 'Uw boekingsaanvraag is ontvangen. Corvane Hotels is een demowebsite: er is niets geboekt of in rekening gebracht.' ),
+			'reference'     => array( 'en' => 'Reference', 'de' => 'Referenz', 'fr' => 'Référence', 'it' => 'Riferimento', 'es' => 'Referencia', 'nl' => 'Referentie' ),
+			'back_home'     => array( 'en' => 'Back to the home page', 'de' => 'Zur Startseite', 'fr' => 'Retour à l\'accueil', 'it' => 'Torna alla home page', 'es' => 'Volver al inicio', 'nl' => 'Terug naar de homepage' ),
 			'your_stay'     => array( 'en' => 'Your stay', 'de' => 'Ihr Aufenthalt', 'fr' => 'Votre séjour', 'it' => 'Il tuo soggiorno', 'es' => 'Tu estancia', 'nl' => 'Uw verblijf' ),
 			'back'          => array( 'en' => 'Back to the rooms', 'de' => 'Zurück zu den Zimmern', 'fr' => 'Retour aux chambres', 'it' => 'Torna alle camere', 'es' => 'Volver a las habitaciones', 'nl' => 'Terug naar de kamers' ),
 			'room_classic'  => array( 'en' => 'Classic room', 'de' => 'Classic-Zimmer', 'fr' => 'Chambre Classique', 'it' => 'Camera Classic', 'es' => 'Habitación Classic', 'nl' => 'Classic kamer' ),
@@ -190,6 +196,7 @@ function corvane_booking_request(): ?array {
 	$hotel     = isset( $_GET['destination'] ) ? absint( $_GET['destination'] ) : 0;
 	$guests    = isset( $_GET['guests'] ) ? max( 1, min( 4, absint( $_GET['guests'] ) ) ) : 2;
 	$room      = isset( $_GET['room'] ) ? sanitize_key( $_GET['room'] ) : '';
+	$confirmed = ! empty( $_GET['confirm'] );
 	// phpcs:enable
 
 	$hotels = corvane_booking_hotels();
@@ -206,6 +213,7 @@ function corvane_booking_request(): ?array {
 		'departure' => $departure,
 		'guests'    => $guests,
 		'room'      => isset( corvane_booking_rooms()[ $room ] ) ? $room : '',
+		'confirmed' => $confirmed,
 		'nights'    => 0,
 		'error'     => '',
 		'offer'     => 0, // free nights
@@ -258,6 +266,12 @@ function corvane_booking_price( array $hotel, string $room, array $req ): array 
 		'total'     => $per_night * $paid,
 		'paid'      => $paid,
 	);
+}
+
+/** Demo booking reference, stable for the same search: CV-ZERMATT-0112-7F3A. */
+function corvane_booking_reference( array $hotel, array $req ): string {
+	$hash = strtoupper( substr( md5( $hotel['code'] . $req['arrival']->format( 'Ymd' ) . $req['departure']->format( 'Ymd' ) . $req['room'] . $req['guests'] ), 0, 4 ) );
+	return $hotel['code'] . '-' . $req['arrival']->format( 'md' ) . '-' . $hash;
 }
 
 /** URL of the rates page with the given request parameters. */
@@ -391,6 +405,11 @@ select.cv-bar-input { padding-right: 18px; background-image: url("data:image/svg
 .cv-bk-confirm dd { margin: var(--space-1) 0 0; font-family: var(--font-serif); font-size: 24px; line-height: 30px; }
 .cv-bk-confirm .cv-btn { border-color: var(--on-spruce); color: var(--on-spruce); position: relative; }
 .cv-bk-confirm .cv-btn:hover { background: var(--on-spruce); color: var(--spruce); }
+.cv-bk-actions { display: flex; align-items: center; gap: var(--space-6); flex-wrap: wrap; position: relative; }
+.cv-bk-confirm .cv-bk-book { background: var(--on-spruce); color: var(--spruce); min-width: 200px; }
+.cv-bk-confirm .cv-bk-book:hover { background: transparent; color: var(--on-spruce); }
+.cv-bk-confirm .cv-btn-text { border-bottom-color: currentColor; }
+.cv-bk-confirm .cv-btn-text:hover { background: none; color: var(--on-spruce); opacity: .75; }
 @media (max-width: 900px) {
 	.cv-bk-item { grid-template-columns: 1fr; gap: var(--space-4); }
 	.cv-bk-price { text-align: left; }
