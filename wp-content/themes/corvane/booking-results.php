@@ -41,16 +41,24 @@ get_header();
 		$price = corvane_booking_price( $hotel, $room, $req );
 		?>
 		<div class="cv-bk-confirm">
-			<div class="cv-label"><?php echo esc_html( corvane_bt( 'your_stay' ) ); ?></div>
-			<h2><?php echo esc_html( corvane_bt( 'demo_title' ) ); ?></h2>
+			<div class="cv-label"><?php echo esc_html( $req['confirmed'] ? corvane_bt( 'reference' ) . ' ' . corvane_booking_reference( $hotel, $req ) : corvane_bt( 'your_stay' ) ); ?></div>
+			<h2><?php echo esc_html( corvane_bt( $req['confirmed'] ? 'thanks_title' : 'review_title' ) ); ?></h2>
 			<dl>
 				<div><dt class="cv-label"><?php corvane_e( 'destination' ); ?></dt><dd><?php echo esc_html( $hotel['title'] ); ?></dd></div>
 				<div><dt class="cv-label"><?php corvane_e( 'dates' ); ?></dt><dd><?php echo esc_html( corvane_booking_date( $req['arrival'] ) . ' — ' . corvane_booking_date( $req['departure'] ) ); ?></dd></div>
-				<div><dt class="cv-label"><?php corvane_e( 'rooms' ); ?></dt><dd><?php echo esc_html( corvane_bt( 'room_' . $room ) ); ?></dd></div>
+				<div><dt class="cv-label"><?php corvane_e( 'rooms' ); ?></dt><dd><?php echo esc_html( corvane_bt( 'room_' . $room ) . ' · ' . corvane_bt_count( 'adult', 'adults', $req['guests'] ) ); ?></dd></div>
 				<div><dt class="cv-label"><?php echo esc_html( corvane_bt( 'total' ) ); ?></dt><dd><?php echo esc_html( corvane_booking_money( $price['total'], $hotel['currency'] ) ); ?></dd></div>
 			</dl>
-			<p><?php echo esc_html( corvane_bt( 'demo_body' ) ); ?></p>
-			<?php echo corvane_button( corvane_bt( 'back' ), corvane_booking_url( $req ), 'outline' ); // phpcs:ignore ?>
+			<?php if ( $req['confirmed'] ) : ?>
+				<p><?php echo esc_html( corvane_bt( 'thanks_body' ) ); ?></p>
+				<?php echo corvane_button( corvane_bt( 'back_home' ), function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ), 'outline' ); // phpcs:ignore ?>
+			<?php else : ?>
+				<p><?php echo esc_html( corvane_bt( 'review_body' ) ); ?></p>
+				<div class="cv-bk-actions">
+					<?php echo corvane_button( corvane_t( 'book' ), corvane_booking_url( $req, array( 'room' => $room, 'confirm' => 1 ) ), 'outline', 'cv-bk-book' ); // phpcs:ignore ?>
+					<?php echo corvane_button( corvane_bt( 'back' ), corvane_booking_url( $req ), 'text' ); // phpcs:ignore ?>
+				</div>
+			<?php endif; ?>
 		</div>
 
 	<?php elseif ( $hotel ) : ?>
